@@ -77,6 +77,31 @@
     if (dismissedUntil <= Date.now()) {
       prayerButton.disabled = false;
       errorScreen.hidden = false;
+
+      var tw = document.createTreeWalker(errorScreen, NodeFilter.SHOW_TEXT);
+      var spots = [];
+      while (tw.nextNode()) {
+        var nd = tw.currentNode;
+        var ch = Array.from(nd.data);
+        for (var k = 0; k < ch.length; k++) {
+          if (ch[k].trim()) spots.push([nd, ch, k]);
+        }
+      }
+      for (var j = spots.length - 1; j > 0; j--) {
+        var r = Math.floor(Math.random() * (j + 1));
+        var tmp = spots[j];
+        spots[j] = spots[r];
+        spots[r] = tmp;
+      }
+      var n = 0;
+      setTimeout(function () {
+        var fl = setInterval(function () {
+          var sp = spots[n++];
+          sp[1][sp[2]] = "⚜︎";
+          sp[0].data = sp[1].join("");
+          if (n >= spots.length) clearInterval(fl);
+        }, 25000 / spots.length);
+      }, 2000);
     }
 
     const phrases = [

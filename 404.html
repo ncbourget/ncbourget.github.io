@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Error response</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="home-error">
+    <h1>Error response</h1>
+    <p>Error code: 404</p>
+    <p>Message: File not found.</p>
+    <p>Error code explanation: HTTPStatus.NOT_FOUND - Nothing matches the given URI.</p>
+  </div>
+  <script>
+    var box = document.querySelector(".home-error");
+    var tw = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+    var spots = [];
+    while (tw.nextNode()) {
+      var nd = tw.currentNode;
+      var ch = Array.from(nd.data);
+      for (var k = 0; k < ch.length; k++) {
+        if (ch[k].trim()) spots.push([nd, ch, k]);
+      }
+    }
+    for (var j = spots.length - 1; j > 0; j--) {
+      var r = Math.floor(Math.random() * (j + 1));
+      var tmp = spots[j];
+      spots[j] = spots[r];
+      spots[r] = tmp;
+    }
+    var n = 0;
+    setTimeout(function () {
+      var fl = setInterval(function () {
+        var sp = spots[n++];
+        sp[1][sp[2]] = "⚜︎";
+        sp[0].data = sp[1].join("");
+        if (n >= spots.length) clearInterval(fl);
+      }, 25000 / spots.length);
+    }, 2000);
+  </script>
+</body>
+</html>
